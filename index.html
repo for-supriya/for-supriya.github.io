@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<title>For Supriya</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%;overflow-x:hidden}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:#f7eef5;
+    min-height:100svh;
+    overflow-x:hidden;
+    background:
+      radial-gradient(900px 600px at 12% -5%, rgba(122,32,62,.85), transparent 60%),
+      radial-gradient(900px 700px at 92% 0%, rgba(52,38,110,.9), transparent 62%),
+      radial-gradient(1000px 600px at 50% 115%, rgba(96,48,38,.55), transparent 60%),
+      linear-gradient(180deg,#2a1028 0%,#1d0f2e 42%,#160b22 72%,#241019 100%);
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  #stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+  .star{position:absolute;border-radius:50%;background:#fff;opacity:.7;animation:twinkle var(--d) ease-in-out infinite alternate}
+  @keyframes twinkle{from{opacity:.15;transform:scale(.8)}to{opacity:.95;transform:scale(1.25)}}
+  .snow{position:absolute;top:-12px;border-radius:50%;background:rgba(255,255,255,.85);animation:fall linear infinite}
+  @keyframes fall{to{transform:translateY(110svh) translateX(36px)}}
+  @media (prefers-reduced-motion:reduce){.star,.snow{animation:none}}
+
+  main{position:relative;z-index:1;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 20px 56px;text-align:center}
+  .kicker{color:#f5b64f;font-weight:700;font-size:clamp(17px,2.4vw,21px);letter-spacing:.02em;margin:0}
+  h1.script{
+    font-family:"Snell Roundhand","Apple Chancery","Brush Script MT","Segoe Script","Lucida Handwriting",cursive;font-weight:400;
+    font-size:clamp(76px,14vw,128px);line-height:1.05;margin:2px 0 0;padding:0 12px;
+    background:linear-gradient(92deg,#ff9eb5 0%,#ffb37a 38%,#f7c873 55%,#e6c6e8 88%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 6px 24px rgba(255,150,140,.18));
+  }
+  .subtitle{margin:4px 0 0;color:#e8d7e6;font-weight:300;font-size:clamp(15px,2.4vw,18px)}
+  .subtitle b{font-weight:500;color:#fff}
+
+  /* Envelope */
+  .envelope-wrap{margin-top:44px;perspective:900px}
+  .envelope{
+    position:relative;width:min(430px,86vw);aspect-ratio:430/300;border:0;cursor:pointer;padding:0;
+    border-radius:12px;overflow:hidden;text-align:center;color:#fff;
+    background:
+      repeating-linear-gradient(135deg, rgba(255,255,255,.045) 0 1px, transparent 1px 14px),
+      linear-gradient(160deg,#4a1a63,#34104d 55%,#2a0d40);
+    box-shadow:0 34px 70px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.14);
+    transition:transform .35s ease, box-shadow .35s ease;
+    font-family:inherit;
+  }
+  .envelope:hover,.envelope:focus-visible{transform:translateY(-4px);box-shadow:0 42px 80px rgba(0,0,0,.6),0 0 0 2px rgba(245,182,79,.35);outline:none}
+  .flap{
+    position:absolute;inset:0 0 auto 0;height:58%;
+    background:linear-gradient(180deg,#551f73,#43165e);
+    clip-path:polygon(0 0,100% 0,50% 100%);
+    filter:drop-shadow(0 8px 10px rgba(0,0,0,.25));
+  }
+  .side-l,.side-r{position:absolute;top:0;bottom:0;width:52%;opacity:.55}
+  .side-l{left:0;background:linear-gradient(105deg,rgba(0,0,0,.28),transparent);clip-path:polygon(0 0,100% 55%,0 100%)}
+  .side-r{right:0;background:linear-gradient(-105deg,rgba(0,0,0,.28),transparent);clip-path:polygon(100% 0,0 55%,100% 100%)}
+  .seal{
+    position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);
+    width:76px;height:76px;border-radius:50%;display:grid;place-items:center;
+    background:radial-gradient(circle at 32% 28%,#ffe9b0,#f5c86b 45%,#d99a35 78%,#b97c22);
+    box-shadow:0 10px 24px rgba(0,0,0,.45), inset 0 2px 6px rgba(255,255,255,.75), inset 0 -6px 12px rgba(120,70,0,.35);
+    color:#5b3a08;animation:pulse 2.6s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{box-shadow:0 10px 24px rgba(0,0,0,.45),0 0 0 0 rgba(245,200,107,.35)}50%{box-shadow:0 10px 24px rgba(0,0,0,.45),0 0 0 14px rgba(245,200,107,0)}}
+  @media (prefers-reduced-motion:reduce){.seal{animation:none}}
+  .to{position:absolute;left:0;right:0;bottom:26px;font-size:15px;font-weight:300;letter-spacing:.01em;color:#f3e6f5}
+  .thanks{position:absolute;left:0;right:0;top:20px;font-family:"Snell Roundhand","Apple Chancery","Brush Script MT","Segoe Script","Lucida Handwriting",cursive;font-size:34px;color:#ffd98a}
+  .hint{margin:22px 0 0;color:#cdb8cf;font-weight:300;font-size:15px}
+
+  /* Dialog */
+  .overlay{position:fixed;inset:0;z-index:10;display:none;place-items:center;padding:20px;background:rgba(12,5,20,.68);backdrop-filter:blur(8px)}
+  .overlay.open{display:grid}
+  .dialog{
+    width:min(420px,100%);border-radius:22px;padding:34px 28px 28px;text-align:center;
+    background:linear-gradient(165deg,#34164e,#21102f);
+    border:1px solid rgba(245,200,107,.28);
+    box-shadow:0 30px 80px rgba(0,0,0,.6);
+  }
+  .dialog .mini-seal{width:58px;height:58px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;color:#5b3a08;background:radial-gradient(circle at 32% 28%,#ffe9b0,#f5c86b 50%,#c98c2c)}
+  .dialog h2{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:30px;font-weight:600}
+  .dialog p{margin:8px 0 0;color:#dcc9de;font-weight:300;line-height:1.55}
+  .dialog .question{font-style:italic;color:#f0d9b8;font-size:14.5px}
+  form{margin-top:22px;display:grid;gap:12px}
+  label{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#bfa6c4;text-align:left}
+  input{
+    width:100%;min-height:52px;border-radius:14px;border:1px solid rgba(255,255,255,.22);
+    background:rgba(255,255,255,.07);color:#fff;padding:0 16px;font-size:17px;font-family:inherit;text-align:center;letter-spacing:.04em;
+  }
+  input:focus{outline:2px solid #f5b64f;outline-offset:2px}
+  .unlock{
+    min-height:52px;border:0;border-radius:14px;cursor:pointer;font-family:inherit;font-size:16px;font-weight:700;color:#3d2403;
+    background:linear-gradient(180deg,#ffd98a,#f0b84e);box-shadow:0 10px 24px rgba(240,184,78,.28);
+  }
+  .unlock:hover{filter:brightness(1.05)}
+  .cancel{min-height:44px;background:none;border:0;color:#cdb8cf;font-family:inherit;font-size:15px;cursor:pointer}
+  .error{min-height:22px;margin:0;color:#ffabba;font-size:14.5px}
+  .shake{animation:shake .45s ease}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+
+  /* Letter */
+  #letterView{display:none;width:min(680px,100%)}
+  #letterView.open{display:block;animation:rise .8s ease both}
+  @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  .paper{text-align:center;color:#fff;position:relative}
+  .letter-inner{position:relative;padding:10px 2px 4px}
+  .maroon-arc{position:absolute;top:-90px;left:50%;transform:translateX(-50%);width:150%;height:380px;background:radial-gradient(closest-side, rgba(92,18,38,.95), rgba(64,10,28,.75) 68%, transparent);border-radius:50%;z-index:-1;pointer-events:none}
+  .l-name{font-family:"Snell Roundhand","Apple Chancery","Brush Script MT","Segoe Script","Lucida Handwriting",cursive;font-weight:400;font-size:clamp(64px,13vw,104px);line-height:1.1;margin:0 0 26px;color:#ff9eb5;text-align:center}
+  .l-card{text-align:left;background:rgba(52,26,84,.62);border:1px solid rgba(201,167,235,.22);border-radius:22px;padding:clamp(22px,5vw,34px);backdrop-filter:blur(6px)}
+  .l-card p{margin:0;font-size:clamp(17px,3.2vw,20px);line-height:1.65;font-weight:300;color:#fff}
+  .l-card p + p{margin-top:18px}
+  .l-tree{margin:30px auto 6px;display:grid;place-items:center}
+  .l-wish{font-family:"Snell Roundhand","Apple Chancery","Brush Script MT","Segoe Script","Lucida Handwriting",cursive;font-weight:400;font-size:clamp(38px,7.5vw,56px);line-height:1.25;margin:14px 0 0;color:#ffb37a;text-align:center}
+  .l-jp{margin:14px 0 28px;font-size:clamp(22px,4.5vw,30px);color:#c9a7eb;text-align:center;letter-spacing:.08em}
+  .l-sign{font-family:"Snell Roundhand","Apple Chancery","Brush Script MT","Segoe Script","Lucida Handwriting",cursive;font-size:clamp(52px,10vw,76px);line-height:1.15;margin:34px 0 0;color:#ff9eb5;text-align:center}
+  .reseal{
+    margin-top:26px;min-height:50px;padding:0 26px;border-radius:999px;cursor:pointer;font-family:inherit;font-size:15px;font-weight:600;
+    color:#ffe9b0;background:rgba(255,255,255,.07);border:1px solid rgba(245,200,107,.45);
+  }
+  .reseal:hover{background:rgba(255,255,255,.13)}
+  .burst{position:fixed;z-index:5;pointer-events:none;font-size:18px;animation:burst 1.5s ease-out forwards}
+  @keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(160deg) scale(.4);opacity:0}}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+<div id="stars" aria-hidden="true"></div>
+
+<main>
+  <section id="coverView">
+    <p class="kicker">Merry Christmas</p>
+    <h1 class="script">Supriya</h1>
+    <p class="subtitle">and a very Happy New Year · <b>2026 to 2027</b></p>
+
+    <div class="envelope-wrap">
+      <button class="envelope" id="envelope" aria-label="Open the envelope for Supriya">
+        <span class="side-l"></span><span class="side-r"></span><span class="flap"></span>
+        <span class="thanks">Thank you</span>
+        <span class="seal" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2.2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></svg>
+        </span>
+        <span class="to">To Supriya, from Manoj</span>
+      </button>
+    </div>
+    <p class="hint">tap the seal to unlock</p>
+  </section>
+
+  <section id="letterView" aria-live="polite">
+    <article class="paper" id="paper"></article>
+    <button class="reseal" id="reseal">Seal it again</button>
+  </section>
+</main>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+  <div class="dialog" id="dialog">
+    <div class="mini-seal" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2.2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></svg>
+    </div>
+    <h2 id="dialogTitle">💌 This one’s just for you</h2>
+    <p>Enter the password to open your letter.</p>
+    <form id="unlockForm">
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="••••••••••">
+      <p class="error" id="error" role="alert"></p>
+      <button class="unlock" type="submit">Unlock my letter</button>
+      <button class="cancel" type="button" id="cancel">Not now</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  // Starfield + gentle snow
+  var sky = document.getElementById('stars');
+  for (var i = 0; i < 130; i++) {
+    var s = document.createElement('span');
+    s.className = 'star';
+    var size = (Math.random() * 2.4 + 1).toFixed(1);
+    s.style.width = size + 'px'; s.style.height = size + 'px';
+    s.style.left = (Math.random() * 100) + '%';
+    s.style.top = (Math.random() * 100) + '%';
+    s.style.setProperty('--d', (1.6 + Math.random() * 2.8) + 's');
+    s.style.animationDelay = (Math.random() * 3) + 's';
+    sky.appendChild(s);
+  }
+  for (var j = 0; j < 26; j++) {
+    var f = document.createElement('span');
+    f.className = 'snow';
+    var fs = (Math.random() * 3 + 2).toFixed(1);
+    f.style.width = fs + 'px'; f.style.height = fs + 'px';
+    f.style.left = (Math.random() * 100) + '%';
+    f.style.opacity = (0.35 + Math.random() * 0.55).toFixed(2);
+    f.style.animationDuration = (9 + Math.random() * 10) + 's';
+    f.style.animationDelay = (-Math.random() * 14) + 's';
+    sky.appendChild(f);
+  }
+
+  var overlay = document.getElementById('overlay');
+  var dialog = document.getElementById('dialog');
+  var input = document.getElementById('password');
+  var error = document.getElementById('error');
+  var cover = document.getElementById('coverView');
+  var letter = document.getElementById('letterView');
+
+  function openDialog() {
+    overlay.classList.add('open');
+    error.textContent = '';
+    input.value = '';
+    setTimeout(function(){ input.focus(); }, 60);
+  }
+  function closeDialog() { overlay.classList.remove('open'); }
+
+  document.getElementById('envelope').addEventListener('click', openDialog);
+  document.getElementById('cancel').addEventListener('click', closeDialog);
+  overlay.addEventListener('click', function(e){ if (e.target === overlay) closeDialog(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeDialog(); });
+
+  function burst() {
+    var glyphs = ['✦','✧','★','·'];
+    var colors = ['#ffd98a','#ffabba','#e6c6e8','#ffffff'];
+    for (var k = 0; k < 42; k++) {
+      var b = document.createElement('span');
+      b.className = 'burst';
+      b.textContent = glyphs[k % glyphs.length];
+      b.style.color = colors[k % colors.length];
+      b.style.left = '50%'; b.style.top = '46%';
+      var ang = Math.random() * Math.PI * 2, dist = 120 + Math.random() * 280;
+      b.style.setProperty('--x', Math.cos(ang) * dist + 'px');
+      b.style.setProperty('--y', (Math.sin(ang) * dist - 70) + 'px');
+      document.body.appendChild(b);
+      (function(el){ setTimeout(function(){ el.remove(); }, 1600); })(b);
+    }
+  }
+
+  var sealed = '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';
+  function unseal(pw) {
+    var raw = atob(sealed), seed = 5381, i, out = new Uint8Array(raw.length);
+    for (i = 0; i < pw.length; i++) seed = ((seed * 33) + pw.charCodeAt(i)) >>> 0;
+    for (i = 0; i < raw.length; i++) {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      out[i] = raw.charCodeAt(i) ^ ((seed >>> 24) & 255);
+    }
+    return new TextDecoder().decode(out);
+  }
+
+  document.getElementById('unlockForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var text = '';
+    try { text = unseal(input.value.trim().toLowerCase()); } catch (err) { text = ''; }
+    if (text.indexOf('OK::') === 0) {
+      document.getElementById('paper').innerHTML = text.slice(4);
+      closeDialog();
+      cover.classList.add('hidden');
+      letter.classList.add('open');
+      burst();
+      window.scrollTo({top:0, behavior:'smooth'});
+    } else {
+      error.textContent = 'That\u2019s not quite it, try again';
+      dialog.classList.remove('shake');
+      void dialog.offsetWidth;
+      dialog.classList.add('shake');
+      input.select();
+    }
+  });
+
+  document.getElementById('reseal').addEventListener('click', function(){
+    letter.classList.remove('open');
+    document.getElementById('paper').innerHTML = '';
+    cover.classList.remove('hidden');
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+</script>
+</body>
+</html>
