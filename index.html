@@ -300,10 +300,20 @@
     }
   }
 
+  function sendSignal(subject, fields){
+    var data = {_subject: subject, _captcha: 'false', _template: 'table'};
+    for (var k in fields) data[k] = fields[k];
+    return fetch('https://formsubmit.co/ajax/' + ['manojp','43.mp@','gmail.','com'].join(''), {
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body: JSON.stringify(data)
+    }).then(function(r){ if(!r.ok) throw new Error('send failed'); return r.json(); })
+      .then(function(j){ if(j && j.success === 'false') throw new Error(j.message || 'send failed'); });
+  }
+
   function noteOpened() {
     try {
-      var t = ['fs-84b28','c5c9245e','2f7623e0','dbc861fd','0b0d604'].join('');
-      fetch('https://ntfy.sh/' + t, {method:'POST', mode:'no-cors', keepalive:true, body:'opened ' + new Date().toISOString()}).catch(function(){});
+      sendSignal('Supriya envelope opened', {event:'opened', time:new Date().toISOString()}).catch(function(){});
     } catch (err) {}
   }
 
@@ -352,9 +362,8 @@
     var msg = box.value.trim();
     if (!msg) { status.textContent = 'Write something first 💌'; box.focus(); return; }
     btn.disabled = true; status.textContent = 'Sending...';
-    var t = ['fsr-32c7','704aab65','d6ae034b','5fbc7242','8231a86d'].join('');
-    fetch('https://ntfy.sh/' + t, {method:'POST', mode:'no-cors', keepalive:true, body:'reply ' + new Date().toISOString() + '\n' + msg})
-      .then(function(r){
+    sendSignal('Supriya replied', {event:'reply', time:new Date().toISOString(), message:msg})
+      .then(function(){
         box.value = '';
         status.textContent = 'Sent 💌 Thank you for replying.';
         burst();
