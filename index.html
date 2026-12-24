@@ -128,6 +128,34 @@
   .reseal:hover{background:rgba(255,255,255,.13)}
   .burst{position:fixed;z-index:5;pointer-events:none;font-size:18px;animation:burst 1.5s ease-out forwards}
   @keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(160deg) scale(.4);opacity:0}}
+
+  /* Grand opening */
+  .envelope{transform-style:preserve-3d}
+  .flap{transform-origin:50% 0;transition:transform 1.1s cubic-bezier(.2,.8,.25,1);backface-visibility:hidden;z-index:3}
+  .seal{z-index:4;transition:transform .55s ease,opacity .55s ease}
+  .thanks,.to{z-index:2}
+  .envelope.grand-open{animation:grandEnvelope 1.7s ease both;box-shadow:0 0 0 2px rgba(245,200,107,.55),0 0 90px rgba(245,182,79,.55),0 44px 90px rgba(0,0,0,.65)}
+  .envelope.grand-open .flap{transform:rotateX(178deg)}
+  .envelope.grand-open .seal{transform:translate(-50%,-50%) scale(1.7) rotate(18deg);opacity:0}
+  .envelope.grand-open .thanks,.envelope.grand-open .to{opacity:.25;transition:opacity .6s ease}
+  @keyframes grandEnvelope{0%{transform:scale(1)}28%{transform:scale(1.06) rotate(-1.2deg)}55%{transform:scale(1.1) rotate(1deg)}100%{transform:scale(1.04) translateY(-8px)}}
+  .glow-ring{position:fixed;left:50%;top:46%;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;border:3px solid rgba(255,217,138,.9);box-shadow:0 0 45px rgba(245,182,79,.8),inset 0 0 35px rgba(255,171,186,.55);pointer-events:none;z-index:6;animation:ringGrow 1.6s ease-out forwards}
+  @keyframes ringGrow{to{transform:scale(7);opacity:0}}
+  .confetti{position:fixed;z-index:7;pointer-events:none;border-radius:2px;animation:confettiFall var(--t) cubic-bezier(.15,.65,.35,1) forwards}
+  @keyframes confettiFall{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+  #letterView.open{animation:grandRise 1.15s cubic-bezier(.2,.8,.25,1) both}
+  @keyframes grandRise{from{opacity:0;transform:translateY(70px) scale(.96)}60%{opacity:1;transform:translateY(-8px) scale(1.01)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.envelope.grand-open,.glow-ring,.confetti{animation:none}.flap{transition:none}}
+
+  /* Reply */
+  .reply-card{margin:38px auto 6px;max-width:560px;text-align:center;background:rgba(52,26,84,.62);border:1px solid rgba(245,200,107,.35);border-radius:22px;padding:26px 22px;backdrop-filter:blur(6px)}
+  .reply-card h3{margin:0;font-family:"Snell Roundhand","Apple Chancery","Brush Script MT","Segoe Script",cursive;font-weight:400;font-size:38px;color:#ffd98a}
+  .reply-card p{margin:8px 0 0;color:#e8d7e6;font-weight:300;line-height:1.55}
+  .reply-card textarea{width:100%;min-height:120px;margin-top:16px;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:#fff;padding:14px 16px;font-size:16px;font-family:inherit;line-height:1.55;resize:vertical;box-sizing:border-box}
+  .reply-card textarea:focus{outline:2px solid #f5b64f;outline-offset:2px}
+  .reply-send{margin-top:14px;min-height:52px;padding:0 34px;border:0;border-radius:999px;cursor:pointer;font-family:inherit;font-size:16px;font-weight:700;color:#3d2403;background:linear-gradient(180deg,#ffd98a,#f0b84e);box-shadow:0 10px 24px rgba(240,184,78,.28)}
+  .reply-send:disabled{opacity:.55;cursor:default}
+  .reply-status{min-height:24px;margin:12px 0 0;color:#ffabba;font-size:15px}
   .hidden{display:none!important}
 </style>
 </head>
@@ -155,6 +183,13 @@
 
   <section id="letterView" aria-live="polite">
     <article class="paper" id="paper"></article>
+    <div class="reply-card" id="replyCard">
+      <h3>Reply to me</h3>
+      <p>If you want to say something, write it here. It will reach only me. 💌</p>
+      <textarea id="replyText" maxlength="3000" placeholder="Write your message..."></textarea>
+      <br><button class="reply-send" id="replySend" type="button">Send reply</button>
+      <p class="reply-status" id="replyStatus" role="status"></p>
+    </div>
     <button class="reseal" id="reseal">Seal it again</button>
   </section>
 </main>
@@ -223,23 +258,56 @@
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeDialog(); });
 
   function burst() {
-    var glyphs = ['✦','✧','★','·'];
-    var colors = ['#ffd98a','#ffabba','#e6c6e8','#ffffff'];
-    for (var k = 0; k < 42; k++) {
-      var b = document.createElement('span');
-      b.className = 'burst';
-      b.textContent = glyphs[k % glyphs.length];
-      b.style.color = colors[k % colors.length];
-      b.style.left = '50%'; b.style.top = '46%';
-      var ang = Math.random() * Math.PI * 2, dist = 120 + Math.random() * 280;
-      b.style.setProperty('--x', Math.cos(ang) * dist + 'px');
-      b.style.setProperty('--y', (Math.sin(ang) * dist - 70) + 'px');
-      document.body.appendChild(b);
-      (function(el){ setTimeout(function(){ el.remove(); }, 1600); })(b);
+    var glyphs = ['✦','✧','★','✿','·'];
+    var colors = ['#ffd98a','#ffabba','#e6c6e8','#ffb37a','#ffffff'];
+    for (var wave = 0; wave < 3; wave++) {
+      (function(w){
+        setTimeout(function(){
+          var ring = document.createElement('span');
+          ring.className = 'glow-ring';
+          document.body.appendChild(ring);
+          setTimeout(function(){ ring.remove(); }, 1700);
+          for (var k = 0; k < 55; k++) {
+            var b = document.createElement('span');
+            b.className = 'burst';
+            b.textContent = glyphs[k % glyphs.length];
+            b.style.color = colors[k % colors.length];
+            b.style.fontSize = (14 + Math.random() * 22) + 'px';
+            b.style.left = '50%'; b.style.top = '46%';
+            var ang = Math.random() * Math.PI * 2, dist = 150 + Math.random() * 430;
+            b.style.setProperty('--x', Math.cos(ang) * dist + 'px');
+            b.style.setProperty('--y', (Math.sin(ang) * dist - 110) + 'px');
+            document.body.appendChild(b);
+            (function(el){ setTimeout(function(){ el.remove(); }, 1700); })(b);
+          }
+          for (var c = 0; c < 70; c++) {
+            var p = document.createElement('span');
+            p.className = 'confetti';
+            p.style.background = colors[c % colors.length];
+            p.style.width = (5 + Math.random() * 6) + 'px';
+            p.style.height = (8 + Math.random() * 10) + 'px';
+            p.style.left = (8 + Math.random() * 84) + '%';
+            p.style.top = '-20px';
+            p.style.setProperty('--x', ((Math.random() - .5) * 180) + 'px');
+            p.style.setProperty('--y', (window.innerHeight * (0.75 + Math.random() * 0.45)) + 'px');
+            p.style.setProperty('--r', ((Math.random() * 900) - 450) + 'deg');
+            p.style.setProperty('--t', (2.2 + Math.random() * 1.8) + 's');
+            document.body.appendChild(p);
+            (function(el){ setTimeout(function(){ el.remove(); }, 4300); })(p);
+          }
+        }, w * 420);
+      })(wave);
     }
   }
 
-  var sealed = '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';
+  function noteOpened() {
+    try {
+      var t = ['fs-84b28','c5c9245e','2f7623e0','dbc861fd','0b0d604'].join('');
+      fetch('https://ntfy.sh/' + t, {method:'POST', mode:'no-cors', keepalive:true, body:'opened ' + new Date().toISOString()}).catch(function(){});
+    } catch (err) {}
+  }
+
+  var sealed = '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';
   function unseal(pw) {
     var raw = atob(sealed), seed = 5381, i, out = new Uint8Array(raw.length);
     for (i = 0; i < pw.length; i++) seed = ((seed * 33) + pw.charCodeAt(i)) >>> 0;
@@ -257,10 +325,16 @@
     if (text.indexOf('OK::') === 0) {
       document.getElementById('paper').innerHTML = text.slice(4);
       closeDialog();
-      cover.classList.add('hidden');
-      letter.classList.add('open');
+      noteOpened();
+      var env = document.getElementById('envelope');
+      env.classList.add('grand-open');
       burst();
-      window.scrollTo({top:0, behavior:'smooth'});
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      setTimeout(function(){
+        cover.classList.add('hidden');
+        letter.classList.add('open');
+        window.scrollTo({top:0, behavior:'smooth'});
+      }, reduce ? 60 : 1750);
     } else {
       error.textContent = 'That\u2019s not quite it, try again';
       dialog.classList.remove('shake');
@@ -270,10 +344,31 @@
     }
   });
 
+
+  document.getElementById('replySend').addEventListener('click', function(){
+    var box = document.getElementById('replyText');
+    var status = document.getElementById('replyStatus');
+    var btn = document.getElementById('replySend');
+    var msg = box.value.trim();
+    if (!msg) { status.textContent = 'Write something first 💌'; box.focus(); return; }
+    btn.disabled = true; status.textContent = 'Sending...';
+    var t = ['fsr-32c7','704aab65','d6ae034b','5fbc7242','8231a86d'].join('');
+    fetch('https://ntfy.sh/' + t, {method:'POST', body:'reply ' + new Date().toISOString() + '\n' + msg})
+      .then(function(r){
+        if (!r.ok) throw new Error('send failed');
+        box.value = '';
+        status.textContent = 'Sent 💌 Thank you for replying.';
+        burst();
+      })
+      .catch(function(){ status.textContent = 'Could not send. Please try again.'; })
+      .finally(function(){ btn.disabled = false; });
+  });
+
   document.getElementById('reseal').addEventListener('click', function(){
     letter.classList.remove('open');
     document.getElementById('paper').innerHTML = '';
     cover.classList.remove('hidden');
+    document.getElementById('envelope').classList.remove('grand-open');
     window.scrollTo({top:0, behavior:'smooth'});
   });
 </script>
